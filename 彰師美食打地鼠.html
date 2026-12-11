@@ -45,7 +45,7 @@
         <div class="field"><div class="field-head"><label>遊玩人數</label><span style="font-size:10px;color:#88938b">輪流敲食物</span></div><div class="player-options" id="playerOptions" role="group" aria-label="選擇遊玩人數"></div></div>
         </div>
         <button class="btn btn-primary start" id="startGame">🎮 開始遊戲</button>
-        <div class="disclaimer">餐點與價格為遊戲示範選項，正式使用前可依實際蒐集的彰師周邊美食更新。</div>
+        <div class="disclaimer">餐點、價格和步行距離均為示範資料，未經實地確認；正式使用前請以實際蒐集結果更新。</div>
       </aside>
       <section class="panel game" aria-live="polite">
         <div class="game-head"><div><h2>食物地鼠出洞啦！</h2><p id="subheading">按下開始，等食物地鼠冒出洞，再敲掉不喜歡的！</p></div><div class="stats"><div class="stat"><strong id="remaining">6</strong><span>剩餘食物</span></div><div class="stat"><strong id="turn">玩家 1</strong><span>目前玩家</span></div></div></div>
@@ -60,12 +60,12 @@
   <script>
     // 示範餐點與價格，可依實際蒐集的彰師周邊美食更新。
     const foods=[
-      {id:1,name:'香煎雞腿便當',emoji:'🍗',type:'飯食',price:110,distance:8,tags:['飯食','飽足'],description:'香煎雞腿配白飯'},
-      {id:2,name:'熱呼呼牛肉麵',emoji:'🍜',type:'麵食',price:160,distance:12,tags:['麵食','暖心'],description:'牛肉湯麵・暖胃首選'},
-      {id:3,name:'清爽蔬菜餐盒',emoji:'🥗',type:'清爽',price:125,distance:15,tags:['清爽','素食'],description:'新鮮蔬菜・輕爽少負擔'},
-      {id:4,name:'暖心個人小火鍋',emoji:'🍲',type:'暖心',price:190,distance:18,tags:['飯食','暖心'],description:'熱湯配料・自己搭配'},
-      {id:5,name:'日式炸豬排咖哩飯',emoji:'🍛',type:'飯食',price:145,distance:10,tags:['飯食','濃郁'],description:'香濃咖哩・炸豬排'},
-      {id:6,name:'手作煎餃',emoji:'🥟',type:'麵食',price:95,distance:20,tags:['麵食','平價'],description:'金黃煎餃・平價飽足'}
+      {id:1,name:'香煎雞腿便當',emoji:'🍗',type:'飯食',price:110,distance:8,tags:['飯食','飽足'],description:'香煎雞腿配白飯',dataStatus:'示範資料'},
+      {id:2,name:'熱呼呼牛肉麵',emoji:'🍜',type:'麵食',price:160,distance:12,tags:['麵食','暖心'],description:'牛肉湯麵・暖胃首選',dataStatus:'示範資料'},
+      {id:3,name:'清爽蔬菜餐盒',emoji:'🥗',type:'清爽',price:125,distance:15,tags:['清爽','素食'],description:'新鮮蔬菜・輕爽少負擔',dataStatus:'示範資料'},
+      {id:4,name:'暖心個人小火鍋',emoji:'🍲',type:'暖心',price:190,distance:18,tags:['飯食','暖心'],description:'熱湯配料・自己搭配',dataStatus:'示範資料'},
+      {id:5,name:'日式炸豬排咖哩飯',emoji:'🍛',type:'飯食',price:145,distance:10,tags:['飯食','濃郁'],description:'香濃咖哩・炸豬排',dataStatus:'示範資料'},
+      {id:6,name:'手作煎餃',emoji:'🥟',type:'麵食',price:95,distance:20,tags:['麵食','平價'],description:'金黃煎餃・平價飽足',dataStatus:'示範資料'}
     ];
     let active=[],players=['玩家 1','玩家 2'],playerIndex=0,started=false,soundOn=false,audioCtx=null,popSlots=Array(9).fill(null),popTimer=null;
     const $=s=>document.querySelector(s), board=$('#board');
@@ -86,7 +86,7 @@
         const winner=remaining.length===1&&food;
         b.type='button';b.className=`hole${food?' pop':''}${winner?' winner':''}`;b.disabled=!started||!food||!!winner;
         b.setAttribute('aria-label',food?`${food.name}，敲掉不喜歡的食物`:'空地洞');
-        b.innerHTML=food?`<span class="mole"><span class="mole-emoji">${food.emoji}</span><span class="mole-name">${food.name}</span><span class="mole-price">約 NT$ ${food.price}</span></span>`:'';
+        b.innerHTML=food?`<span class="mole"><span class="mole-emoji">${food.emoji}</span><span class="mole-name">${food.name}</span><span class="mole-price">${food.dataStatus} · NT$ ${food.price} · ${food.distance} 分</span></span>`:'';
         if(food)b.addEventListener('click',()=>eliminate(food,i));board.appendChild(b);
       }
       if(started&&remaining.length===1){clearTimeout(popTimer);showResult(remaining[0])}else $('#result').innerHTML='';
@@ -102,7 +102,7 @@
       render();popTimer=setTimeout(popFoodBatch,780+Math.random()*320);
     }
     function eliminate(r,holeIndex){const count=active.filter(x=>!x.out).length;if(!started||count<=1)return;r.out=true;popSlots[holeIndex]=null;beep(260,.11);playerIndex=(playerIndex+1)%players.length;const remaining=active.filter(x=>!x.out);if(remaining.length===1){clearTimeout(popTimer);popSlots=Array(9).fill(null);popSlots[4]=remaining[0].id}else if(remaining.length>1)showToast(`${players[playerIndex]}，換你敲！`);render()}
-    function showResult(r){$('#result').innerHTML=`<div class="result"><div class="result-top"><div class="result-emoji">${r.emoji}</div><div><h3>今天就吃「${r.name}」！</h3><p>${r.description}</p></div></div><div class="result-info"><span>💰 約 NT$ ${r.price} / 人</span><span>🚶 周邊約 ${r.distance} 分鐘</span><span>🍴 ${r.tags.join('・')}</span></div><a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name+' 彰化師範大學 進德校區')}" target="_blank" rel="noopener">📍 搜尋附近有賣這道餐點的店 ↗</a><p class="result-note">餐點與價格為示範資料；地圖會搜尋彰師進德校區附近的這道餐點。</p></div>`;$('#banner').innerHTML='<span>🎉</span><span>最後留下的是今天的美食！可以查看附近選擇，或重新開始再玩一次。</span>';beep(720,.18)}
+    function showResult(r){$('#result').innerHTML=`<div class="result"><div class="result-top"><div class="result-emoji">${r.emoji}</div><div><h3>今天就吃「${r.name}」！</h3><p>${r.description}</p></div></div><div class="result-info"><span>🧾 ${r.dataStatus}：NT$ ${r.price} / 人</span><span>🚶 ${r.dataStatus}：步行 ${r.distance} 分鐘</span><span>🍴 ${r.tags.join('・')}</span></div><a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name+' 彰化師範大學 進德校區')}" target="_blank" rel="noopener">📍 搜尋附近有賣這道餐點的店 ↗</a><p class="result-note">餐點、價格與步行距離均為示範資料；地圖只提供搜尋入口，請自行確認店家與路線。</p></div>`;$('#banner').innerHTML='<span>🎉</span><span>最後留下的是今天的美食！可以查看附近選擇，或重新開始再玩一次。</span>';beep(720,.18)}
     function start(){clearTimeout(popTimer);active=candidates().map(r=>({...r,out:false}));started=true;playerIndex=0;$('#banner').innerHTML='<span>💡</span><span>瞄準冒出來的食物地鼠！敲掉不喜歡的，每次成功都交給下一位。</span>';if(active.length===0){started=false;showToast('條件太嚴格囉，試試放寬範圍！');render();return}if(active.length===1)popSlots=Array(9).fill(null).map((_,i)=>i===4?active[0].id:null);showToast(`找到 ${active.length} 種食物，開始遊戲！`);if(active.length>1)popFoodBatch();else render()}
     function reset(){clearTimeout(popTimer);started=false;popSlots=Array(9).fill(null);active=candidates().map(r=>({...r,out:false}));playerIndex=0;$('#banner').innerHTML='<span>💡</span><span>按下開始，食物地鼠就會快速冒出來！</span>';render()}
     function setPlayerCount(count){players=Array.from({length:count},(_,i)=>`玩家 ${i+1}`);playerIndex=0;$('#playerOptions').querySelectorAll('button').forEach(b=>{const selected=+b.dataset.count===count;b.classList.toggle('active',selected);b.setAttribute('aria-pressed',String(selected))});render()}
