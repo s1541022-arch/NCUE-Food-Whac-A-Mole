@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9f7e9">
+  <title>彰師美食打地鼠｜今天吃什麼？</title>
+  <style>
+    :root{--ink:#28342f;--muted:#78847e;--green:#27865a;--green-dark:#176b47;--mint:#e5f5e9;--cream:#fffaf0;--coral:#ef795d;--yellow:#f2c95d;--line:#dce8dd;--shadow:0 18px 50px #315d4020}
+    *{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:ui-rounded,"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;background:radial-gradient(ellipse at 12% 0%,#fff7d9 0,transparent 34%),radial-gradient(ellipse at 95% 8%,#d6f1e0 0,transparent 28%),#f4f8f0;min-height:100vh}
+    button,input,select{font:inherit}button{cursor:pointer}.page{max-width:1180px;margin:auto;padding:24px 24px 52px}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.02em}.brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:15px;background:#fff;box-shadow:0 5px 16px #34744a20;font-size:24px}.brand small{display:block;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:.1em;margin-top:1px}.pill{border:1px solid #d7e6d9;background:#ffffffb8;padding:8px 13px;border-radius:999px;font-size:12px;color:#547161;font-weight:750}
+    .hero{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(120deg,#1b754c,#3fa765 58%,#77c478);color:white;padding:31px 36px 34px;box-shadow:var(--shadow);min-height:184px}.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:#ffffff12}.hero:before{width:270px;height:270px;right:8%;top:-170px}.hero:after{width:160px;height:160px;right:-28px;bottom:-105px}.hero-content{position:relative;z-index:1;max-width:700px}.eyebrow{font-size:12px;letter-spacing:.15em;text-transform:uppercase;opacity:.83;font-weight:800}.hero h1{font-size:clamp(30px,5vw,49px);line-height:1.1;margin:9px 0 10px;letter-spacing:-.04em}.hero p{margin:0;color:#e4f5e8;font-size:15px}.hero-doodles{position:absolute;z-index:1;right:5%;bottom:18px;font-size:74px;filter:drop-shadow(0 9px 0 #145a3b30);transform:rotate(-7deg)}
+    .layout{display:grid;grid-template-columns:310px 1fr;gap:20px;margin-top:20px;align-items:start}.panel{background:#ffffffed;border:1px solid #e0eadf;border-radius:22px;box-shadow:0 9px 30px #315d4010}.setup{padding:22px;position:sticky;top:16px}.panel-title{display:flex;justify-content:space-between;align-items:center;margin:0 0 4px;font-size:18px}.panel-sub{margin:0 0 20px;color:var(--muted);font-size:12px}.field{margin:15px 0}.field-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px;font-weight:800}.field-head output{color:var(--green-dark);background:#e8f6ea;padding:4px 9px;border-radius:99px;font-size:12px}.field select,.field input[type=text]{width:100%;border:1px solid var(--line);border-radius:12px;background:#fbfdf9;padding:11px 12px;color:var(--ink);outline:none}.field select:focus,.field input:focus{border-color:#73bd8a;box-shadow:0 0 0 3px #73bd8a27}.range{width:100%;accent-color:var(--green)}.hint{margin:0;color:#89948e;font-size:11px;line-height:1.55}.player-row{display:flex;gap:8px}.player-row input{min-width:0;flex:1}.btn{border:0;border-radius:12px;padding:11px 14px;font-weight:850;transition:.16s transform,.16s filter}.btn:hover{filter:brightness(.98);transform:translateY(-1px)}.btn:active{transform:translateY(1px)}.btn-primary{background:var(--green);color:#fff;box-shadow:0 6px 14px #27865a30}.btn-soft{background:#edf6ed;color:var(--green-dark)}.btn-quiet{background:transparent;color:#68776e;padding:8px}.start{width:100%;margin-top:15px;padding:14px;border-radius:14px;font-size:15px}.players{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.player-chip{display:flex;align-items:center;gap:6px;padding:5px 9px;border-radius:99px;background:#f1f6ee;font-size:11px;color:#536358}.player-chip button{border:0;background:none;color:#a6ada7;padding:0;font-size:14px}.disclaimer{border-top:1px solid #edf1eb;margin-top:18px;padding-top:13px;color:#8a958d;font-size:10px;line-height:1.6}
+    .game{padding:22px;min-height:485px}.game-head{display:flex;justify-content:space-between;gap:14px;align-items:center}.game-head h2{margin:0;font-size:18px}.game-head p{margin:4px 0 0;color:var(--muted);font-size:12px}.stats{display:flex;gap:8px}.stat{min-width:74px;text-align:center;border-radius:13px;background:#f4f8f1;padding:8px 10px}.stat strong{display:block;color:var(--green-dark);font-size:18px}.stat span{font-size:10px;color:#849087}.game-banner{margin:19px 0 14px;padding:11px 14px;border-radius:13px;background:#fff8e5;color:#826a2d;display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700}.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.hole{position:relative;isolation:isolate;min-height:156px;border:0;border-radius:17px;background:linear-gradient(#f1faee,#e7f4e5);padding:11px 10px 13px;text-align:center;overflow:hidden;transition:transform .15s,opacity .2s,filter .2s}.hole:before{content:"";position:absolute;z-index:-1;left:13%;right:13%;bottom:11px;height:33px;border-radius:50%;background:radial-gradient(ellipse,#714b31 0 48%,#a97549 50% 69%,#d69a59 72% 100%);box-shadow:inset 0 5px 7px #4c2c1c70,0 5px 0 #c9dfc3}.hole:hover{transform:translateY(-3px)}.hole:disabled{cursor:default}.food-emoji{font-size:43px;line-height:1;filter:drop-shadow(0 4px 3px #62412922)}.food-name{display:block;font-weight:900;margin-top:6px;font-size:14px}.food-detail{display:block;font-size:10px;color:#819087;margin-top:3px}.food-tags{display:flex;justify-content:center;gap:4px;margin-top:6px}.food-tag{font-size:9px;padding:3px 6px;border-radius:99px;background:#ffffffb8;color:#5b8066}.hole.out{opacity:.55;filter:grayscale(.8);transform:scale(.97)}.hole.out:after{content:"已敲掉！";position:absolute;inset:0;display:grid;place-items:center;background:#293a3480;color:#fff;border-radius:17px;font-size:21px;font-weight:950;letter-spacing:.14em;transform:rotate(-10deg)}.hole.winner{background:#fff6d9;box-shadow:inset 0 0 0 2px #eac75f}.hole.winner:after{content:"最後勝出 ✨";position:absolute;top:9px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#f6d96e;color:#71571a;border-radius:99px;padding:4px 9px;font-size:10px;font-weight:900}.hole.winner .food-emoji{margin-top:10px}.board-footer{display:flex;align-items:center;justify-content:space-between;margin-top:15px;color:#869188;font-size:11px}.sound-toggle{border:0;background:#f4f8f1;border-radius:99px;padding:7px 10px;color:#65756b;font-size:11px}.empty{grid-column:1/-1;min-height:250px;display:grid;place-items:center;text-align:center;color:#7d8d81}.empty .big{font-size:50px}.empty strong{display:block;color:var(--ink);margin:8px}.action-row{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}.result{margin-top:16px;padding:17px;border-radius:17px;background:linear-gradient(135deg,#fff8dc,#f3f7e8);border:1px solid #f0e1a8;animation:pop .35s ease-out}.result-top{display:flex;align-items:center;gap:12px}.result-emoji{width:54px;height:54px;display:grid;place-items:center;background:white;border-radius:16px;font-size:31px}.result h3{margin:0;font-size:17px}.result p{margin:4px 0 0;color:#7c8573;font-size:11px}.result-info{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.result-info span{background:#fff;border-radius:99px;padding:6px 9px;font-size:11px;color:#647060}.maps-link{display:inline-flex;align-items:center;gap:7px;color:white;background:#27865a;text-decoration:none;font-size:12px;font-weight:850;padding:10px 13px;border-radius:11px}.result-note{font-size:10px!important;color:#969887!important;margin-top:10px!important}.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#293c32;color:white;padding:11px 17px;border-radius:99px;font-size:13px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.2s;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}.shake{animation:shake .28s ease-in-out}@keyframes shake{25%{transform:rotate(-4deg) scale(.95)}75%{transform:rotate(4deg) scale(.95)}}@keyframes pop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}.setup{position:static}.setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.setup .panel-title,.setup .panel-sub,.players,.disclaimer,.start{grid-column:1/-1}.hero-doodles{right:3%;font-size:60px}}
+    @media(max-width:560px){.page{padding:14px 12px 32px}.topbar{margin-bottom:14px}.hero{padding:23px 22px 25px;border-radius:22px;min-height:166px}.hero p{max-width:76%;font-size:13px}.hero-doodles{font-size:45px;right:14px;bottom:12px}.layout{gap:13px;margin-top:13px}.setup,.game{padding:17px;border-radius:18px}.setup-grid{display:block}.board{gap:7px}.hole{min-height:134px;padding:9px 5px 12px;border-radius:13px}.food-emoji{font-size:34px}.food-name{font-size:12px}.food-detail{font-size:9px}.food-tags{gap:2px}.food-tag{font-size:8px;padding:3px 4px}.game-head{align-items:flex-start}.stats{gap:5px}.stat{min-width:58px;padding:7px 6px}.stat strong{font-size:16px}.stat span{font-size:9px}.game-banner{font-size:11px;margin:15px 0 11px;padding:10px}.board-footer{font-size:10px}}
+    .hole{min-height:156px;display:flex;align-items:center;justify-content:center;padding:0;background:linear-gradient(#eff9ed,#d9edda);cursor:default}
+    .hole:before{z-index:2;left:12%;right:12%;bottom:14px;height:33px;pointer-events:none}
+    .hole:disabled{cursor:default}
+    .hole.pop{cursor:pointer}
+    .hole .mole{position:absolute;z-index:1;left:5%;right:5%;bottom:17px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 5px 17px;border-radius:46% 46% 16px 16px;background:linear-gradient(#fff6df,#f7d99d);box-shadow:0 5px 0 #bd8c54;transform:translateY(75px) scale(.78);opacity:0;transition:transform .2s cubic-bezier(.2,.9,.3,1.35),opacity .15s}
+    .hole.pop .mole{transform:translateY(0) scale(1);opacity:1;animation:moleBounce .34s ease-out}
+    .mole-emoji{font-size:43px;line-height:1;filter:drop-shadow(0 3px 2px #62412920)}
+    .mole-name{font-size:12px;line-height:1.2;font-weight:950;color:#493321;text-align:center}
+    .mole-price{font-size:9px;color:#735b46}
+    .hole.whacked .mole{transform:translateY(30px) rotate(-12deg) scale(.82);opacity:0}
+    .hole.winner .mole{bottom:23px;background:linear-gradient(#fff8d7,#f3d878)}
+    .hole.winner:after{z-index:3}
+    @keyframes moleBounce{0%{transform:translateY(55px) scale(.7)}70%{transform:translateY(-5px) scale(1.04)}100%{transform:translateY(0) scale(1)}}
+    .board{gap:12px;padding:12px;border-radius:20px;background:linear-gradient(#c8e9c2,#b4dcae);box-shadow:inset 0 3px 8px #458d4922}
+    @media(max-width:560px){.hole{min-height:130px}.hole .mole{bottom:12px;padding:6px 3px 14px}.mole-emoji{font-size:34px}.mole-name{font-size:10px}.mole-price{font-size:8px}.board{gap:7px;padding:7px}}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar"><div class="brand"><div class="brand-mark">🐹</div><div>彰師美食打地鼠<small>NCUE FOODIE · WHACK A MOLE</small></div></div><span class="pill">校園周邊・一起決定</span></header>
+    <section class="hero"><div class="hero-content"><div class="eyebrow">WHACK-A-FOOD · FOODIE ARCADE</div><h1>敲掉不喜歡的，<br>留下最後一道！</h1><p>食物地鼠快速冒出來，瞄準敲下去！和朋友輪流玩，看看最後留下什麼美食。</p></div><div class="hero-doodles" aria-hidden="true">🍱🔨</div></section>
+    <div class="layout">
+      <aside class="panel setup">
+        <h2 class="panel-title">先設定用餐條件 <span aria-hidden="true">🍽️</span></h2><p class="panel-sub">用預算、距離和口味篩出合適選項</p>
+        <div class="setup-grid">
+          <div class="field"><div class="field-head"><label for="budget">每人預算</label><output id="budgetValue">不限</output></div><input class="range" id="budget" type="range" min="80" max="300" step="20" value="300"><p class="hint">拖曳調整最高預算</p></div>
+          <div class="field"><div class="field-head"><label for="distance">可接受距離</label><output id="distanceValue">不限</output></div><input class="range" id="distance" type="range" min="5" max="25" step="5" value="25"><p class="hint">以進德校區為中心，步行概估</p></div>
+          <div class="field"><div class="field-head"><label for="taste">今天想吃</label></div><select id="taste"><option value="all">都可以</option><option value="飯食">飯食</option><option value="麵食">麵食</option><option value="清爽">清爽一點</option><option value="暖心">熱呼呼</option><option value="素食">素食友善</option></select></div>
+        <div class="field"><div class="field-head"><label>遊玩人數</label><span style="font-size:10px;color:#88938b">輪流敲食物</span></div><div class="player-options" id="playerOptions" role="group" aria-label="選擇遊玩人數"></div></div>
+        </div>
+        <button class="btn btn-primary start" id="startGame">🎮 開始遊戲</button>
+        <div class="disclaimer">餐點與價格為遊戲示範選項，正式使用前可依實際蒐集的彰師周邊美食更新。</div>
+      </aside>
+      <section class="panel game" aria-live="polite">
+        <div class="game-head"><div><h2>食物地鼠出洞啦！</h2><p id="subheading">按下開始，等食物地鼠冒出洞，再敲掉不喜歡的！</p></div><div class="stats"><div class="stat"><strong id="remaining">6</strong><span>剩餘食物</span></div><div class="stat"><strong id="turn">玩家 1</strong><span>目前玩家</span></div></div></div>
+        <div class="game-banner" id="banner"><span>💡</span><span>食物會快速從洞裡冒出來，敲掉不喜歡的食物並輪流交棒！</span></div>
+        <div class="board" id="board" aria-label="打地鼠遊戲場"></div>
+        <div class="board-footer"><span id="progress">6 種食物等著冒出來</span><button class="sound-toggle" id="soundToggle" aria-pressed="false">🔇 音效關閉</button></div>
+        <div class="action-row"><button class="btn btn-quiet" id="resetGame">重新開始</button></div>
+        <div id="result"></div>
+      </section>
+    </div>
+  </main><div class="toast" id="toast" role="status"></div>
+  <script>
+    // 示範餐點與價格，可依實際蒐集的彰師周邊美食更新。
+    const foods=[
+      {id:1,name:'香煎雞腿便當',emoji:'🍗',type:'飯食',price:110,distance:8,tags:['飯食','飽足'],description:'香煎雞腿配白飯'},
+      {id:2,name:'熱呼呼牛肉麵',emoji:'🍜',type:'麵食',price:160,distance:12,tags:['麵食','暖心'],description:'牛肉湯麵・暖胃首選'},
+      {id:3,name:'清爽蔬菜餐盒',emoji:'🥗',type:'清爽',price:125,distance:15,tags:['清爽','素食'],description:'新鮮蔬菜・輕爽少負擔'},
+      {id:4,name:'暖心個人小火鍋',emoji:'🍲',type:'暖心',price:190,distance:18,tags:['飯食','暖心'],description:'熱湯配料・自己搭配'},
+      {id:5,name:'日式炸豬排咖哩飯',emoji:'🍛',type:'飯食',price:145,distance:10,tags:['飯食','濃郁'],description:'香濃咖哩・炸豬排'},
+      {id:6,name:'手作煎餃',emoji:'🥟',type:'麵食',price:95,distance:20,tags:['麵食','平價'],description:'金黃煎餃・平價飽足'}
+    ];
+    let active=[],players=['玩家 1','玩家 2'],playerIndex=0,started=false,soundOn=false,audioCtx=null,popSlots=Array(9).fill(null),popTimer=null;
+    const $=s=>document.querySelector(s), board=$('#board');
+    function filters(){return {budget:+$('#budget').value,distance:+$('#distance').value,taste:$('#taste').value}}
+    function formatRange(value,max){return value>=max?'不限':`NT$ ${value} 內`}
+    function updateLabels(){$('#budgetValue').textContent=formatRange(+$('#budget').value,300);$('#distanceValue').textContent=+$('#distance').value>=25?'不限':`${$('#distance').value} 分鐘內`}
+    function candidates(){const f=filters();return foods.filter(r=>r.price<=f.budget&&r.distance<=f.distance&&(f.taste==='all'||r.tags.includes(f.taste)||r.type===f.taste))}
+    function showToast(message){const t=$('#toast');t.textContent=message;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1900)}
+    function beep(freq=480,duration=.08){if(!soundOn)return;try{audioCtx??=new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.08,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration)}catch(e){}}
+    function render(){
+      const remaining=active.filter(r=>!r.out);$('#remaining').textContent=remaining.length;$('#turn').textContent=players[playerIndex]||'玩家 1';
+      $('#subheading').textContent=started?(remaining.length>1?'食物地鼠冒出來了！敲掉不喜歡的，輪到下一位！':'最後留下的就是今天的美食！'):'按下開始，等食物地鼠冒出洞，再敲掉不喜歡的！';
+      $('#progress').textContent=started?`已敲掉 ${active.length-remaining.length} 種食物`:`目前有 ${remaining.length} 種食物躲在洞裡`;
+      board.innerHTML='';
+      if(active.length===0){board.innerHTML='<div class="empty"><div><div class="big">🔎</div><strong>沒有符合條件的食物</strong><span>試著放寬預算、距離或口味條件，再重新篩選。</span></div></div>';$('#result').innerHTML='';return}
+      for(let i=0;i<9;i++){
+        const foodId=popSlots[i],food=remaining.find(r=>r.id===foodId),b=document.createElement('button');
+        const winner=remaining.length===1&&food;
+        b.type='button';b.className=`hole${food?' pop':''}${winner?' winner':''}`;b.disabled=!started||!food||!!winner;
+        b.setAttribute('aria-label',food?`${food.name}，敲掉不喜歡的食物`:'空地洞');
+        b.innerHTML=food?`<span class="mole"><span class="mole-emoji">${food.emoji}</span><span class="mole-name">${food.name}</span><span class="mole-price">約 NT$ ${food.price}</span></span>`:'';
+        if(food)b.addEventListener('click',()=>eliminate(food,i));board.appendChild(b);
+      }
+      if(started&&remaining.length===1){clearTimeout(popTimer);showResult(remaining[0])}else $('#result').innerHTML='';
+    }
+    function randomize(array){for(let i=array.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[array[i],array[j]]=[array[j],array[i]]}return array}
+    function popFoodBatch(){
+      if(!started)return;const remaining=active.filter(r=>!r.out);
+      if(remaining.length<=1){render();return}
+      const previous=new Set(popSlots.filter(Boolean));let pool=remaining.filter(r=>!previous.has(r.id));
+      if(pool.length<Math.min(4,remaining.length))pool=remaining.slice();randomize(pool);
+      const holes=randomize(Array.from({length:9},(_,i)=>i));popSlots=Array(9).fill(null);
+      pool.slice(0,Math.min(4,remaining.length)).forEach((food,i)=>popSlots[holes[i]]=food.id);
+      render();popTimer=setTimeout(popFoodBatch,780+Math.random()*320);
+    }
+    function eliminate(r,holeIndex){const count=active.filter(x=>!x.out).length;if(!started||count<=1)return;r.out=true;popSlots[holeIndex]=null;beep(260,.11);playerIndex=(playerIndex+1)%players.length;const remaining=active.filter(x=>!x.out);if(remaining.length===1){clearTimeout(popTimer);popSlots=Array(9).fill(null);popSlots[4]=remaining[0].id}else if(remaining.length>1)showToast(`${players[playerIndex]}，換你敲！`);render()}
+    function showResult(r){$('#result').innerHTML=`<div class="result"><div class="result-top"><div class="result-emoji">${r.emoji}</div><div><h3>今天就吃「${r.name}」！</h3><p>${r.description}</p></div></div><div class="result-info"><span>💰 約 NT$ ${r.price} / 人</span><span>🚶 周邊約 ${r.distance} 分鐘</span><span>🍴 ${r.tags.join('・')}</span></div><a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name+' 彰化師範大學 進德校區')}" target="_blank" rel="noopener">📍 搜尋附近有賣這道餐點的店 ↗</a><p class="result-note">餐點與價格為示範資料；地圖會搜尋彰師進德校區附近的這道餐點。</p></div>`;$('#banner').innerHTML='<span>🎉</span><span>最後留下的是今天的美食！可以查看附近選擇，或重新開始再玩一次。</span>';beep(720,.18)}
+    function start(){clearTimeout(popTimer);active=candidates().map(r=>({...r,out:false}));started=true;playerIndex=0;$('#banner').innerHTML='<span>💡</span><span>瞄準冒出來的食物地鼠！敲掉不喜歡的，每次成功都交給下一位。</span>';if(active.length===0){started=false;showToast('條件太嚴格囉，試試放寬範圍！');render();return}if(active.length===1)popSlots=Array(9).fill(null).map((_,i)=>i===4?active[0].id:null);showToast(`找到 ${active.length} 種食物，開始遊戲！`);if(active.length>1)popFoodBatch();else render()}
+    function reset(){clearTimeout(popTimer);started=false;popSlots=Array(9).fill(null);active=candidates().map(r=>({...r,out:false}));playerIndex=0;$('#banner').innerHTML='<span>💡</span><span>按下開始，食物地鼠就會快速冒出來！</span>';render()}
+    function setPlayerCount(count){players=Array.from({length:count},(_,i)=>`玩家 ${i+1}`);playerIndex=0;$('#playerOptions').querySelectorAll('button').forEach(b=>{const selected=+b.dataset.count===count;b.classList.toggle('active',selected);b.setAttribute('aria-pressed',String(selected))});render()}
+    function renderPlayerOptions(){$('#playerOptions').innerHTML=[1,2,3,4].map(n=>`<button type="button" class="player-option${n===2?' active':''}" data-count="${n}" aria-pressed="${n===2}">${n} 人</button>`).join('');$('#playerOptions').querySelectorAll('button').forEach(b=>b.onclick=()=>setPlayerCount(+b.dataset.count))}
+    $('#budget').addEventListener('input',()=>{updateLabels();reset()});$('#distance').addEventListener('input',()=>{updateLabels();reset()});$('#taste').addEventListener('change',reset);$('#startGame').onclick=start;$('#resetGame').onclick=reset;$('#soundToggle').onclick=e=>{soundOn=!soundOn;e.currentTarget.textContent=soundOn?'🔊 音效開啟':'🔇 音效關閉';e.currentTarget.setAttribute('aria-pressed',String(soundOn));if(soundOn)beep()};
+    updateLabels();renderPlayerOptions();active=foods.map(r=>({...r,out:false}));render();
+  </script>
+</body>
+</html>
